@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMnedict [
+<!ELEMENT JMnedict (entry*)>
+<!ELEMENT entry (ent_seq, k_ele*, r_ele+, trans+)>
+<!ELEMENT ent_seq (#PCDATA)>
+<!ELEMENT k_ele (keb, ke_inf*, ke_pri*)>
+<!ELEMENT keb (#PCDATA)>
+<!ELEMENT r_ele (reb, re_restr*, re_inf*, re_pri*)>
+<!ELEMENT reb (#PCDATA)>
+<!ELEMENT trans (name_type*, xref*, trans_det*)>
+<!ELEMENT name_type (#PCDATA)>
+<!ELEMENT xref (#PCDATA)*>
+<!ELEMENT trans_det (#PCDATA)>
+<!ENTITY surname "family or surname">
+<!ENTITY place "place name">
+]>
+<!-- JMnedict created: 2025-01-06 -->
+<JMnedict>
+	<entry>
+		<ent_seq>5000000</ent_seq>
+		<k_ele>
+			<keb>ゝ泉</keb>
+		</k_ele>
+		<r_ele>
+			<reb>ちゅせん</reb>
+		</r_ele>
+		<trans>
+			<name_type>&surname;</name_type>
+			<trans_det>Chusen</trans_det>
+		</trans>
+	</entry>
+	<entry>
+		<ent_seq>5000001</ent_seq>
+		<k_ele>
+			<keb>〆</keb>
+		</k_ele>
+		<r_ele>
+			<reb>しめ</reb>
+		</r_ele>
+		<trans>
+			<name_type>&place;</name_type>
+			<trans_det>Shime</trans_det>
+		</trans>
+	</entry>
+</JMnedict>

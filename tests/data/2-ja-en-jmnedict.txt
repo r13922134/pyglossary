@@ -1,0 +1,7 @@
+##name	2-ja-en-jmnedict.xml
+##sourceLang	Japanese
+##definition_has_headwords	True
+##entry_url	https://jisho.org/search/{word}
+##creationTime	2025-01-06
+ゝ泉|ちゅせん|ゝ泉・ちゅせん	<div><big>ゝ泉</big><br><font color="green">ちゅせん</font><br><i>Family or surname</i><br>Chusen<br></div>
+〆|しめ|〆・しめ	<div><big>〆</big><br><font color="green">しめ</font><br><i>Place name</i><br>Shime<br></div>

@@ -271,7 +271,7 @@ class Reader:
 		)
 
 	def setCreationTime(self, header: str) -> None:
-		m = re.search("JMdict created: ([0-9]{4}-[0-9]{2}-[0-9]{2})", header)
+		m = re.search("JMnedict created: ([0-9]{4}-[0-9]{2}-[0-9]{2})", header)
 		if m is None:
 			return
 		self._glos.setInfo("creationTime", m.group(1))
@@ -323,7 +323,7 @@ class Reader:
 		with compressionOpen(filename, mode="rt", encoding="utf-8") as text_file:
 			text_file = cast("io.TextIOBase", text_file)
 			for line in text_file:
-				if "<JMdict>" in line:
+				if "<JMnedict>" in line:
 					break
 				header += line
 		self.setMetadata(header)
