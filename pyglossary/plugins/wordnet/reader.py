@@ -54,6 +54,10 @@ _re_quotedText = re.compile(r'"([^"]+)"')
 
 _re_ref = re.compile(r"`(\w+)'")
 
+# in data.adj, a word may end with a syntactic marker:
+# (p) predicate, (a) prenominal (attributive), (ip) immediately postnominal
+_re_adjMarker = re.compile(r"\((?:a|ip|p)\)$")
+
 
 class SynSet:
 	"""Syn Set."""
@@ -83,7 +87,10 @@ class SynSet:
 
 	@property
 	def words(self) -> list[str]:
-		return [self.meta_parts[4 + 2 * i].replace("_", " ") for i in range(self.w_cnt)]
+		words = [self.meta_parts[4 + 2 * i] for i in range(self.w_cnt)]
+		if self.ss_type in {"a", "s"}:
+			words = [_re_adjMarker.sub("", word) for word in words]
+		return [word.replace("_", " ") for word in words]
 
 	@property
 	def pointers(self) -> list[Pointer]:

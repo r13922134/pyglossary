@@ -162,6 +162,35 @@ class TestGlossaryWordNet(TestGlossaryBase):
 		self.assertEqual(reader._glos.getInfo("creationTime"), "")
 		reader.close()
 
+	def test_adjective_syntactic_markers(self):
+		inputDir = join(self.tempDir, "adj-markers")
+		os.makedirs(inputDir)
+		header = "  header\n"
+		satelliteOffset = len(header)
+		satellite = (
+			f"{satelliteOffset:08d} 00 s 02 galore(ip) 0 plenteous 0 000"
+			" | existing in abundance\n"
+		)
+		headOffset = satelliteOffset + len(satellite)
+		head = (
+			f"{headOffset:08d} 00 a 01 abundant 0 001 & {satelliteOffset:08d} s 0000"
+			" | present in great quantity\n"
+		)
+		with open(join(inputDir, "data.adj"), "w", encoding="utf-8") as file:
+			file.writelines([header, satellite, head])
+		wordnet = WordNet(inputDir, "green")
+		with contextlib.redirect_stdout(io.StringIO()):
+			wordnet.prepare()
+		articles = dict(wordnet.process())
+		self.assertEqual(set(articles), {"galore", "plenteous", "abundant"})
+		self.assertIn('<a href="galore">galore</a>', articles["plenteous"])
+		self.assertIn(
+			'<small class="co">Similar to:</small> '
+			'<a href="galore">galore</a>, '
+			'<a href="plenteous">plenteous</a>',
+			articles["abundant"],
+		)
+
 
 if __name__ == "__main__":
 	unittest.main()
